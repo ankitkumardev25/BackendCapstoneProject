@@ -1,20 +1,36 @@
 package com.scaler.backendcapstoneproject.models;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
-import java.util.Date;
+import java.time.Instant;
 
 @Getter
 @Setter
+@MappedSuperclass
 public abstract class BaseModel {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Date createdAt;
+    @CreationTimestamp
+    @Column(updatable = false)
+    private Instant createdAt;
 
-    private Date lastUpdatedAt;
+    @UpdateTimestamp
+    private Instant lastUpdatedAt;
 
-    private State state;
-    
-    private String name;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private State state = State.ACTIVE;
 }
